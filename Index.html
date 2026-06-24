@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Gestión Hospitalaria</title>
+    <!-- CSS: Bootstrap, Iconos y Estilos Personalizados -->
+    <link rel="stylesheet" href="public/css/bootstrap.css?v=3">
+    <link rel="stylesheet" href="public/fonts/bootstrap-icons.css?v=3">
+    <link rel="stylesheet" href="public/css/estilos.css?v=3">
+</head>
+<body>
+
+    <div class="login-page">
+        <!-- Elementos decorativos de fondo -->
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+
+        <div class="login-card">
+            <div class="login-logo">
+                <i class="bi bi-hospital"></i>
+                <h1>Gestión Hospitalaria</h1>
+                <p>Acceso al sistema central</p>
+            </div>
+
+            <!-- Contenedor para mostrar mensajes de error desde PHP (si los hay por GET) -->
+            <div id="alert-container"></div>
+
+            <form action="controller/AuthController.php" method="POST" id="loginForm" novalidate>
+                <input type="hidden" name="action" value="login">
+
+                <div class="form-floating mb-3">
+                    <input type="text" class="form-control form-control-custom" id="username" name="username" placeholder="Usuario o Cédula" required autocomplete="off" autofocus>
+                    <label for="username">Usuario / Cédula</label>
+                </div>
+
+                <div class="form-floating mb-1">
+                    <input type="password" class="form-control form-control-custom" id="contrasena" name="contrasena" placeholder="Contraseña" required autocomplete="off">
+                    <label for="contrasena">Contraseña</label>
+                </div>
+                <small class="text-muted d-block text-center mb-4">Ingrese sus credenciales.</small>
+
+                <button type="submit" class="btn-login">
+                    Iniciar Sesión <i class="bi bi-arrow-right ms-2"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts locales -->
+    <script src="public/js/bootstrap.bundle.min.js"></script>
+    <script src="public/js/validaciones.js?v=3"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Obtener parámetros de la URL para mostrar mensajes
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            const msg = urlParams.get('msg');
+            const alertContainer = document.getElementById('alert-container');
+
+            if (error) {
+                alertContainer.innerHTML = `
+                    <div class="login-error fade-in">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <span>${error}</span>
+                    </div>`;
+                // Limpiar la URL después de mostrar
+                window.history.replaceState({}, document.title, "Index.html");
+            } else if (msg) {
+                alertContainer.innerHTML = `
+                    <div class="alert-custom alert-success-custom fade-in" style="margin-bottom: 20px;">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>${msg}</span>
+                    </div>`;
+                window.history.replaceState({}, document.title, "Index.html");
+            }
+        });
+    </script>
+</body>
+</html>
